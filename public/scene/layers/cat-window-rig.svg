@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 1838">
+  <image id="cat-body" href="cat-window-body.png" width="856" height="1838" />
+  <g id="cat-tail" transform-origin="550 715">
+    <image href="cat-window-tail.png" width="856" height="1838" />
+  </g>
+  <image id="cat-eyes-open" href="cat-window-eyes-open.png" width="856" height="1838" />
+  <image id="cat-eyes-closed" href="cat-window-eyes-closed.png" width="856" height="1838" opacity="0" />
+</svg>

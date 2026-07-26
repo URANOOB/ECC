@@ -1,0 +1,11 @@
+{
+  "originalBytes": 29873141,
+  "finalSceneBytes": 16439004,
+  "optimizedSvgBytes": 143445,
+  "layerRecords": 25,
+  "decisions": [
+    "Original SVG preserved outside the web project.",
+    "Visible PNGs encoded as lossless WebP; masks kept as PNG.",
+    "Masks, clipPaths, transforms and viewBox retained in the optimized SVG."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "canvas": {
+    "width": 856,
+    "height": 1838
+  },
+  "src": "/assets/cat/animation.webp",
+  "fps": 12,
+  "frames": [
+    {
+      "src": "/assets/cat/frame-01.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-02.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-03.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-04.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-05.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-06.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-07.webp",
+      "duration": 83
+    },
+    {
+      "src": "/assets/cat/frame-08.webp",
+      "duration": 83
+    }
+  ]
+}
