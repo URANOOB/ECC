@@ -1,0 +1,476 @@
+:root {
+  color-scheme: dark;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #171619;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.sceneViewport {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #b7b9b8;
+}
+
+.sceneCamera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.sceneSvg,
+.sceneSvg > svg,
+.hotspotLayer,
+.lampLight,
+.ambientLight,
+.cursorLight,
+.dust {
+  position: absolute;
+  inset: 0;
+}
+
+.sceneSvg {
+  z-index: 1;
+}
+
+.sceneSvg > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lampLight {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 380ms ease-out;
+}
+
+.lampLight.isOn {
+  opacity: 1;
+}
+
+.lampLight .lampShadeGlow,
+.lampLight .lampBeam,
+.lampLight .lampPool {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 320ms ease-out,
+    transform 380ms ease-out;
+}
+
+.lampLight.isOn .lampShadeGlow,
+.lampLight.isOn .lampBeam,
+.lampLight.isOn .lampPool {
+  opacity: 1;
+}
+
+.lampLight.isOn .lampBeam {
+  transform: scaleX(1.01);
+}
+
+.ambientLight {
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 56% 38%, rgba(248, 207, 126, 0.12), transparent 38%);
+  mix-blend-mode: soft-light;
+  animation: ambientDrift 15s ease-in-out infinite alternate;
+}
+
+.cursorLight {
+  --light-x: 50%;
+  --light-y: 48%;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 19rem at var(--light-x) var(--light-y),
+    rgba(246, 190, 104, 0.13),
+    transparent 67%
+  );
+  transition: background-position 700ms ease;
+}
+
+.dust {
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image: radial-gradient(circle, rgba(255, 238, 190, 0.78) 0 1px, transparent 1.7px);
+  background-size: 180px 180px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 78%, transparent);
+}
+
+.dustOne {
+  animation: dustFloat 28s linear infinite;
+}
+.dustTwo {
+  opacity: 0.16;
+  animation: dustFloat 43s linear infinite reverse;
+  background-size: 260px 260px;
+}
+.dustThree {
+  opacity: 0.12;
+  animation: dustFloat 35s linear infinite 4s;
+  background-size: 320px 320px;
+}
+
+.hotspotLayer {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.lampHotspot {
+  position: absolute;
+  display: block;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.characterHotspot {
+  position: absolute;
+  display: block;
+  border: 0;
+  appearance: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.characterHotspot:focus-visible {
+  outline: none;
+}
+
+.sceneSvg g:has(> g > [data-scene-layer]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms ease;
+}
+
+.sceneSvg #scene-layer-character-reader-foreground {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms ease;
+}
+
+.sceneSvg #scene-layer-reader-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: readerFigureSway 2.8s ease-in-out infinite alternate;
+}
+
+.sceneSvg .catRightBlink,
+.sceneSvg .catCenterBlink,
+.sceneSvg .catLeftBlink {
+  opacity: 0;
+  pointer-events: none;
+  animation: catBlink 4.6s steps(1, end) infinite;
+}
+
+.sceneSvg .catCenterBlink {
+  animation-duration: 5.1s;
+  animation-delay: -1.35s;
+}
+
+.sceneSvg .catLeftBlink {
+  animation-duration: 4.8s;
+  animation-delay: -2.6s;
+}
+
+
+.hotspotLayer:has(.characterHotspot[data-layer-id="character-reader"]:is(:hover, :focus-visible))
+  ~ .sceneSvg
+  #scene-layer-character-reader-foreground,
+.hotspotLayer:has(.characterHotspot[data-layer-id="cat-center"]:is(:hover, :focus-visible))
+  ~ .sceneSvg
+  g:has(> g > #scene-layer-cat-center),
+.hotspotLayer:has(.characterHotspot[data-layer-id="cat-left"]:is(:hover, :focus-visible))
+  ~ .sceneSvg
+  g:has(> g > #scene-layer-cat-left),
+.hotspotLayer:has(.characterHotspot[data-layer-id="cat-right"]:is(:hover, :focus-visible))
+  ~ .sceneSvg
+  g:has(> g > #scene-layer-cat-right) {
+  transform: scale(1.02);
+}
+
+.characterCard {
+  --accent: #d58a47;
+  position: absolute;
+  z-index: 8;
+  width: min(20rem, 28vw);
+  padding: 1rem 1rem 0.9rem;
+  color: #f8ead2;
+  background:
+    linear-gradient(rgba(34, 27, 27, 0.96), rgba(45, 31, 28, 0.96)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, #e8d4ad);
+  border-radius: 2px;
+  box-shadow: 7px 9px 0 rgba(47, 27, 20, 0.25);
+  animation: cardIn 240ms ease-out both;
+}
+
+.characterCard::before {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border: inherit;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.placement-left {
+  left: calc(var(--anchor-x) - 24rem);
+  top: calc(var(--anchor-y) - 6rem);
+}
+.placement-left::before {
+  right: -6px;
+  top: 45%;
+  border-left: 0;
+  border-bottom: 0;
+}
+.placement-right {
+  left: calc(var(--anchor-x) + 4rem);
+  top: calc(var(--anchor-y) - 5rem);
+}
+.placement-right::before {
+  left: -6px;
+  top: 45%;
+  border-right: 0;
+  border-top: 0;
+}
+.placement-top {
+  left: calc(var(--anchor-x) - 10rem);
+  top: calc(var(--anchor-y) - 19rem);
+}
+.placement-top::before {
+  bottom: -6px;
+  left: 52%;
+  border-left: 0;
+  border-top: 0;
+}
+.placement-bottom {
+  left: calc(var(--anchor-x) - 10rem);
+  top: calc(var(--anchor-y) + 5rem);
+}
+.placement-bottom::before {
+  top: -6px;
+  left: 52%;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.cardRole {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.characterCard h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 700;
+}
+.characterCard p:not(.cardRole) {
+  margin: 0.5rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.cardClose {
+  margin-top: 0.8rem;
+  padding: 0.32rem 0;
+  color: #f7dfb6;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  background: none;
+  cursor: pointer;
+}
+
+.audioControl,
+.sceneInstructions {
+  position: absolute;
+  z-index: 10;
+  color: #f8ead2;
+  background: rgba(37, 30, 28, 0.8);
+  border: 1px solid rgba(238, 200, 137, 0.63);
+  box-shadow: 4px 4px 0 rgba(37, 24, 20, 0.2);
+}
+
+.audioControl {
+  right: clamp(0.85rem, 2vw, 1.8rem);
+  top: clamp(0.85rem, 2vw, 1.8rem);
+  padding: 0.56rem 0.7rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.audioControl span {
+  margin-right: 0.38rem;
+  color: #f3c778;
+}
+
+.sceneInstructions {
+  left: 50%;
+  bottom: 1.5rem;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  transform: translateX(-50%) translateY(0.6rem);
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+  pointer-events: none;
+}
+
+.sceneInstructions.isVisible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0) scale(1.04);
+  }
+}
+@keyframes dustFloat {
+  from {
+    transform: translate3d(-2%, 5%, 0);
+  }
+  to {
+    transform: translate3d(5%, -8%, 0);
+  }
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes readerFigureSway {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(7px, -5px) rotate(-1deg);
+  }
+}
+
+@keyframes catBlink {
+  0%, 48%, 50%, 100% {
+    opacity: 0;
+  }
+  48.5%, 49.5% {
+    opacity: 1;
+  }
+}
+
+
+@media (max-width: 760px) {
+  .sceneViewport {
+    min-height: 100svh;
+  }
+  .ambientLight {
+    mix-blend-mode: normal;
+    opacity: 0.62;
+  }
+  .lampLight {
+    mix-blend-mode: soft-light;
+  }
+  .dustTwo,
+  .dustThree {
+    display: none;
+  }
+  .characterCard {
+    left: 0.75rem;
+    right: 0.75rem;
+    top: auto;
+    bottom: 0.75rem;
+    width: auto;
+    max-width: none;
+    padding-right: 3.7rem;
+  }
+  .characterCard::before {
+    display: none;
+  }
+  .audioControl {
+    top: 0.7rem;
+    right: 0.7rem;
+  }
+  .sceneInstructions {
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .cursorLight {
+    display: none;
+  }
+  .sceneSvg .catRightBlink,
+  .sceneSvg .catCenterBlink,
+  .sceneSvg .catLeftBlink {
+    animation: none;
+  }
+}

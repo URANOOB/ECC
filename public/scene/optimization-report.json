@@ -1,0 +1,8 @@
+{
+  "originalBytes": 29873141,
+  "optimizedSvgBytes": 143445,
+  "visibleLayers": 25,
+  "masks": 25,
+  "output": "/scene/optimized.svg",
+  "note": "Lossless WebP is used for visible layers; masks remain PNG to preserve alpha behavior."
+}
