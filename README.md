@@ -2,6 +2,18 @@
 
 Experiencia editorial interactiva construida con Next.js, TypeScript, GSAP y un SVG optimizado por capas. La escena combina parallax con puntero, hotspots de personajes, luz ambiental y audio opcional.
 
+![Vista de escritorio de La habitación de los gatos](visual-tests/desktop.png)
+
+**Referencia responsive:** [vista móvil](visual-tests/mobile.png)
+
+## Experiencia
+
+- Parallax de capas que responde al puntero y respeta la preferencia de movimiento reducido.
+- Hotspots accesibles para explorar personajes, con tarjetas informativas y enfoque de escena.
+- Lámpara interactiva, luz ambiental y ambiente sonoro opcional, inicialmente silenciado.
+- Composición responsive para escritorio y dispositivos táctiles.
+- Pipeline para transformar una ilustración SVG en capas, máscaras, assets WebP y un manifest de escena.
+
 ## Requisitos
 
 - Node.js 20 o posterior
@@ -21,6 +33,8 @@ Abre `http://localhost:3000`. Por defecto, `scene:prepare` busca `../Diseño sin
 ```powershell
 $env:SCENE_SOURCE = "C:\ruta\escena.svg"; pnpm scene:prepare
 ```
+
+> La escena incluida es una demostración. Para crear tu propia experiencia, reemplaza el SVG fuente, ejecuta `pnpm scene:prepare` y actualiza personajes, hotspots y textos según tu ilustración.
 
 ## Comandos
 
